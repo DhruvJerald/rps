@@ -4,7 +4,7 @@ Simple TUI rock paper scissor game built in Go , its my first ever go app and im
 ## Play on Windows 
 
 1. Download `rps-windows-amd64.exe` 
-2. Open the exe file .
+2. Open the exe file 
 
 ## Controls
 
