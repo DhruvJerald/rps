@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"math/rand"
 
 	tea "charm.land/bubbletea/v2"
 )
@@ -26,6 +27,8 @@ func (m model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		}
 		if msg.String() == "r" {
 			m.choice = "rock"
+			moves := []string{"rock", "paper", "scissors"}
+			m.computer = moves[rand.Intn(3)]
 
 			if m.computer == "rock" {
 				m.result = "tie"
@@ -41,6 +44,8 @@ func (m model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		}
 		if msg.String() == "p" {
 			m.choice = "paper"
+			moves := []string{"rock", "paper", "scissors"}
+			m.computer = moves[rand.Intn(3)]
 
 			if m.computer == "rock" {
 				m.result = "win"
@@ -57,6 +62,8 @@ func (m model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		}
 		if msg.String() == "s" {
 			m.choice = "scissors"
+			moves := []string{"rock", "paper", "scissors"}
+			m.computer = moves[rand.Intn(3)]
 
 			if m.computer == "rock" {
 				m.result = "lose"
@@ -75,8 +82,16 @@ func (m model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 }
 
 func (m model) View() tea.View {
+	title := `  
+ ______              __         ______                              _______        __                              _______ _______ __ 
+|   __ \.-----.----.|  |--.    |   __ \.---.-.-----.-----.----.    |     __|.----.|__|.-----.-----.-----.----.    |     __|       |  |
+|      <|  _  |  __||    <     |    __/|  _  |  _  |  -__|   _|    |__     ||  __||  ||__ --|__ --|  _  |   _|    |    |  |   -   |__|
+|___|__||_____|____||__|__|    |___|   |___._|   __|_____|__|      |_______||____||__||_____|_____|_____|__|      |_______|_______|__|
+                                             |__|                                                                                     
+	`
+
 	return tea.NewView(
-		"ROCK, PAPER, SCISSORS GO!\n\n" +
+		title + "\n\n" +
 			"r - rock\n" +
 			"p - paper\n" +
 			"s - scissors\n\n" +
